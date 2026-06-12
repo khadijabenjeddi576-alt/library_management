@@ -1,0 +1,74 @@
+<odoo>
+
+    <!-- LIST VIEW -->
+    <record id="view_library_book_list" model="ir.ui.view">
+        <field name="name">library.book.list</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="isbn"/>
+                <field name="publish_date"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_library_book_form" model="ir.ui.view">
+        <field name="name">library.book.form</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+
+            <form>
+                <header>
+                    <button name="action_lend_book"
+                            type="object"
+                            string="Lend Book"
+                            class="oe_highlight"
+                            invisible="state != 'available'"/>
+
+                    <field name="state" widget="statusbar"/>
+                </header>
+
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="isbn"/>
+                        <field name="publish_date"/>
+                        <field name="age_days" readonly="1"/>
+                        <field name="author_id"/>
+                        <field name="category_ids"/>
+                    </group>
+                </sheet>
+            </form>
+
+        </field>
+    </record>
+
+    <!-- SEARCH VIEW -->
+    <record id="view_library_book_search" model="ir.ui.view">
+        <field name="name">library.book.search</field>
+        <field name="model">library.book</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="isbn"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACTION -->
+    <record id="action_library_book" model="ir.actions.act_window">
+        <field name="name">Books</field>
+        <field name="res_model">library.book</field>
+
+        <field name="view_mode">list,form</field>
+
+        <field name="views">
+            [(ref('view_library_book_list'), 'list'),
+             (ref('view_library_book_form'), 'form')]
+        </field>
+    </record>
+
+</odoo>

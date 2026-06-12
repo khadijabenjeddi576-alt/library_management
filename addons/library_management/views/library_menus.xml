@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem 
+        id="menu_library_root" 
+        name="Bibliothèque" 
+        web_icon="library_management,static/description/icon.png"
+        sequence="10"/>
+
+    <menuitem 
+        id="menu_library_books_config" 
+        name="Gestion" 
+        parent="menu_library_root" 
+        sequence="1"/>
+
+    <menuitem 
+        id="menu_library_books" 
+        name="Livres" 
+        parent="menu_library_books_config" 
+        action="action_library_book" 
+        sequence="1"/>
+
+    <menuitem 
+        id="menu_library_authors" 
+        name="Auteurs" 
+        parent="menu_library_books_config" 
+        action="action_library_author" 
+        sequence="2"/>
+
+    <menuitem 
+        id="menu_library_categories" 
+        name="Catégories" 
+        parent="menu_library_books_config" 
+        action="action_library_category" 
+        sequence="3"/>
+
+    <menuitem
+        id="menu_library_rentals"
+        name="Locations"
+        parent="menu_library_root"
+        action="action_library_rental"
+        sequence="4"/>
+</odoo>
